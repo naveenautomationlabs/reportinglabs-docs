@@ -6,6 +6,12 @@ title: Release notes
 
 What changed in recent releases. The report is the same across the three packages: a release of the npm package that changes the report is followed by PyPI and Maven releases with the same template. Every version, with its full notes: [Node.js](https://github.com/naveenautomationlabs/reporting-labs/releases) · [Java](https://github.com/naveenautomationlabs/reporting-labs-java/releases) · [Python](https://github.com/naveenautomationlabs/reporting-labs-python/releases).
 
+## December 2026 · npm 0.6.27 · PyPI 0.1.18 · Maven 0.1.38
+
+- **[Open in your editor](./reference/options.md#open-in-your-editor):** the new `editor` option opens the "Open in" links in IntelliJ IDEA (`idea`), PyCharm, WebStorm or Cursor instead of VS Code, or in any editor through a link of your own with `{file}` and `{line}`. `REPORTING_LABS_EDITOR=idea` picks it on your machine only. Asked for in [reporting-labs-java#3](https://github.com/naveenautomationlabs/reporting-labs-java/issues/3).
+- **A report refreshed after a re-run shows its tests.** A link to a test (`#t=...`) that the new run does not have, such as the one the browser keeps when you refresh the open report, now opens the first failed test; before, the Tests tab was empty until a filter changed. Java: a test keeps its id from run to run, so the link opens the same test, whatever order the tests ran in. Fixes [reporting-labs-java#2](https://github.com/naveenautomationlabs/reporting-labs-java/issues/2).
+- **Python: the Playwright Inspector and the trace point at your test again.** With Playwright 1.64 and older, `PWDEBUG=1` highlighted `reporting_labs/playwright_support.py` instead of the line of your test or page object, and the trace's Source tab did the same. They now show your line, with the steps still in the report, and pytest's traceback no longer lists the plugin's wrapper. Fixes [reporting-labs-python#1](https://github.com/naveenautomationlabs/reporting-labs-python/issues/1).
+
 ## December 1, 2026 · npm 0.6.26 · PyPI 0.1.17 · Maven 0.1.37
 
 - **[Since last run](./features/history-trend.md#since-last-run): every test is compared with the last run it was in.** The line no longer picks one earlier run to compare the whole run with. A test that ran in a debug run is compared with that run, the others with the run before, so the line and the Failed tile ("4 new · 2 known") always agree, whatever mix of full and debug runs is in the history.

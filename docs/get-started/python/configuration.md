@@ -58,7 +58,7 @@ From weakest to strongest:
 2. `[tool.reporting-labs]` in `pyproject.toml`
 3. `reporting-labs.config.json`
 4. pytest options in `pytest.ini` / `pyproject.toml` `[tool.pytest.ini_options]`, then `--rl-*` flags on the command line (or the Robot listener arguments)
-5. Environment variables: `REPORTING_LABS_TITLE`, `_THEME`, `_PALETTE`, `_ACCENT`, `_LOGO`, `_OUTPUT_FOLDER`, `_OPEN`, and `REPORTING_LABS_METADATA_<KEY>` for a header chip
+5. Environment variables: `REPORTING_LABS_TITLE`, `_THEME`, `_PALETTE`, `_ACCENT`, `_LOGO`, `_OUTPUT_FOLDER`, `_OPEN`, `_EDITOR` (0.1.18+), and `REPORTING_LABS_METADATA_<KEY>` for a header chip
 
 So CI can label a run without touching any file: `REPORTING_LABS_METADATA_ENV=qa REPORTING_LABS_TITLE="Nightly" pytest`.
 
@@ -134,6 +134,7 @@ Any option below works as a keyword argument; `config` points at a config file e
 | `bdd` | auto | Style Given / When / Then steps as Gherkin. On by itself for pytest-bdd and Behave |
 | `widgets` | all on | Hide cards: `{ "timeline": false, "tags": false }` |
 | `editorLinks` | on locally, off in CI | "Open in VS Code" links |
+| `editor` | `vscode` | The editor they open: `vscode`, `cursor`, `idea`, `pycharm`, `webstorm`, or a link with `{file}`, `{relFile}`, `{line}`, `{column}`. `REPORTING_LABS_EDITOR=pycharm` picks yours without touching the shared config. See [Open in your editor](../../reference/options.md#open-in-your-editor). PyPI 0.1.18+ |
 | `expandFailedSteps` | `true` | When a failed test is opened, the steps that lead to the failure are open. `false`: every step with sub-steps starts collapsed, also on failures. **Expand all / Collapse all** above the steps works either way. Needs npm 0.6.15+, Maven 0.1.29+ or PyPI 0.1.8+ |
 | **Output** | | |
 | `outputFolder` | `"reporting-labs"` | Where the report goes |

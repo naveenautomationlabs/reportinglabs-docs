@@ -50,6 +50,7 @@ Variables the reporter owns, read at run time and winning over the config, so a 
 |---|---|
 | `REPORTING_LABS_METADATA_<KEY>` | The header chip `<key>`: `REPORTING_LABS_METADATA_ENV=qa`, `REPORTING_LABS_METADATA_RELEASE=2.3` |
 | `REPORTING_LABS_TITLE`, `REPORTING_LABS_THEME`, `REPORTING_LABS_PALETTE`, `REPORTING_LABS_ACCENT`, `REPORTING_LABS_LOGO` | The option of the same name |
+| `REPORTING_LABS_EDITOR` | `editor`: the editor your own "Open in" links open (`idea`, `pycharm`, ...), without changing the shared config. npm 0.6.27+, PyPI 0.1.18+; Java reads every `REPORTING_LABS_*` variable |
 | `REPORTING_LABS_OUTPUT_FOLDER` | `outputFolder`: one report folder per shard when several shards run at once in the same checkout (Node.js from 0.6.14, Python reads it too; in Java use `-Dreporting-labs.outputFolder=...`) |
 
 The env chip resolves in this order, first match wins:
@@ -83,7 +84,8 @@ The env chip resolves in this order, first match wins:
 | `maskValues` | – | Literal values to blank wherever they appear, keyed or not: `[process.env.PASSWORD]` |
 | `maskFromEnv` | `true` | Learn the values of environment variables whose names look sensitive (`PASSWORD`, `API_TOKEN`, `OAUTH_CLIENT_SECRET`) and blank them everywhere. The masker also remembers every value it masks, so a secret seen once as `password=x` is blanked later in `Logging in as admin / x` |
 | `env` | – | Extra rows on the Environment card |
-| `editorLinks` | on locally, off in CI | "Open in VS Code" links |
+| `editorLinks` | on locally, off in CI | "Open in VS Code" links (or the editor `editor` names) |
+| `editor` | `vscode` | Which editor the "Open in" links open: `vscode`, `cursor`, `idea` (IntelliJ IDEA), `pycharm`, `webstorm`, or your own link with `{file}`, `{relFile}`, `{line}` and `{column}` in it. Each person can pick their own with the `REPORTING_LABS_EDITOR` environment variable. See [Open in your editor](#open-in-your-editor). Needs npm 0.6.27+, PyPI 0.1.18+ or Maven 0.1.38+ |
 | `expandFailedSteps` | `true` | When a failed test is opened, the steps that lead to the failure are open. `false`: every step with sub-steps starts collapsed, also on failures. **Expand all / Collapse all** above the steps works either way. Needs npm 0.6.15+, Maven 0.1.29+ or PyPI 0.1.8+ |
 | `bdd` | auto | Style Given/When/Then steps as Gherkin |
 | `announce` | `true` | Print the report path to the console after the run. From 0.6.22, on a developer's machine (never in CI) it also asks for a GitHub star, at most once a week; `REPORTING_LABS_NO_STAR=1` turns only that line off |
@@ -114,3 +116,27 @@ The env chip resolves in this order, first match wins:
 | `widgets.environment` | `true` | Environment card |
 | `widgets.skipped` | `true` | Skipped tests with reasons |
 | `widgets.changes` | `true` | The Since last run line under the tiles, with Copy re-run command |
+
+## Open in your editor
+
+With `editorLinks` on, each test has an **Open in VS Code** button, and an error's file and line open there too. `editor` picks another editor:
+
+| `editor` | The link | Button |
+|---|---|---|
+| `vscode` (default) | `vscode://file/<path>:<line>:<column>` | Open in VS Code |
+| `cursor` | `cursor://file/<path>:<line>:<column>` | Open in Cursor |
+| `idea` | `idea://open?file=<path>&line=<line>` | Open in IntelliJ IDEA |
+| `pycharm` | `pycharm://open?file=<path>&line=<line>` | Open in PyCharm |
+| `webstorm` | `webstorm://open?file=<path>&line=<line>` | Open in WebStorm |
+| a link with `{file}` in it | `{file}` (absolute path), `{relFile}` (path from the project root), `{line}`, `{column}` filled in | Open in your editor |
+
+The `idea://`, `pycharm://` and `webstorm://` links work when the IDE (or the JetBrains Toolbox App) is registered for them on your machine. If a click does nothing, use the Toolbox link with your project's name:
+`jetbrains://idea/navigate/reference?project=shop&path={relFile}:{line}`.
+
+The editor is a personal choice, so you can leave it out of the shared config and set it on your own machine:
+
+```bash
+export REPORTING_LABS_EDITOR=idea                 # Node.js, Python
+mvn test -Dreporting-labs.editor=idea            # Java (or REPORTING_LABS_EDITOR)
+```
+
