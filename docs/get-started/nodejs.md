@@ -66,12 +66,6 @@ module.exports = defineConfig({
 
 That is the whole setup.
 
-:::caution Keep `reportingLabs` in the reporter line
-`reportingLabs` carries your options (title, metadata, links ...) and switches on [API capture](#step-5-auto-capture-api-calls-already-on). To set an option here as well, spread it: `['reporting-labs', { ...reportingLabs, open: 'never' }]`.
-
-If `reportingLabs` is imported but not used in the reporter line, Playwright drops the import: the report has no API tab, and the title and options in `reporting-labs.config.ts` are ignored. See [API tab not showing?](#api-tab-not-showing)
-:::
-
 ## Step 3. Run and open the report
 
 ```bash
@@ -178,8 +172,8 @@ Tab moves from field to field. Commit `.vscode/reporting-labs.code-snippets` and
 
 ## Step 5. Auto-capture API calls (already on)
 
-The config file that `init` created starts with this import, so API capture is already on as long as the reporter line passes
-`reportingLabs` (Step 2). If you did not use `init`, add it to the top of your Playwright config:
+The config file that `init` created starts with this import, so API capture is already on.
+If you did not use `init`, add it to the top of your Playwright config:
 
 <Tabs groupId="js-ts">
 <TabItem value="ts" label="TypeScript" default>
@@ -201,23 +195,6 @@ require('reporting-labs/auto');
 Every `request.get / post / put / delete / ...` call your tests make is recorded automatically — method, URL, status, response body, timing. Nothing else to change.
 
 ![API tab with captured requests](/img/screenshots/05-api-light.png)
-
-### API tab not showing?
-
-The tests made requests (the Tests tab lists steps like `GET gorest.co.in/public/v2/users`) but the report has no API tab,
-and often the title is the default "Test report". Then `reporting-labs/auto` never ran: check the reporter line in
-`playwright.config.ts`.
-
-| Reporter line | API tab | Title and options from `reporting-labs.config.ts` |
-|---|---|---|
-| `['reporting-labs', reportingLabs]` | ✅ | ✅ |
-| `['reporting-labs', { ...reportingLabs, open: 'never' }]` | ✅ | ✅ |
-| `['reporting-labs', { reportingLabs, open: 'never' }]` (no `...`) | ✅ | ❌ ignored |
-| `['reporting-labs', { open: 'never' }]` with `reportingLabs` imported but not used | ❌ | ❌ ignored |
-
-In the last two, add the three dots: `{ ...reportingLabs, open: 'never' }`. An import whose name is never used is removed when
-Playwright compiles the config, so the `import 'reporting-labs/auto'` line at the top of `reporting-labs.config.ts` does not run.
-Not using a `reporting-labs.config.ts` at all? Put `import 'reporting-labs/auto';` at the top of `playwright.config.ts`.
 
 ## Playwright BDD (Cucumber feature files) {#playwright-bdd}
 

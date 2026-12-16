@@ -48,7 +48,7 @@ A 4xx or 5xx response counts as **failed** only when the test that made the call
 
 ![API tab](/img/screenshots/05-api-light.png)
 
-This tab only appears when `import 'reporting-labs/auto'` runs: the `reporting-labs.config.ts` from `init` starts with it, as long as the reporter line in `playwright.config.ts` passes `reportingLabs` (see [API tab not showing?](../get-started/nodejs.md#api-tab-not-showing)). Without it, requests inside individual tests are still shown on the Test detail's **API** subtab.
+This tab only appears when `import 'reporting-labs/auto'` is set in your Playwright config. Without it, requests inside individual tests are still shown on the Test detail's **API** subtab.
 
 ## Graphs
 
